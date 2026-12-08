@@ -22,6 +22,18 @@
   .arduino-imagenes figure { flex: 1 1 300px; max-width: 500px; margin: 0; text-align: center; }
   .arduino-imagenes img { display: block; width: 100%; height: auto; }
   .arduino-imagenes figcaption { margin-top: 8px; font-weight: bold; }
+  .plano-silla-alzado-y-perfil {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.plano-silla-alzado-y-perfil img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
   /* Mensaje de contraseña incorrecta */
   #error-clave { display: none; margin: 20px auto 0; padding: 12px 20px; max-width: 500px; background: #ffe5e5; color: #b00020; border: 2px solid #b00020; font-weight: bold; }
@@ -87,6 +99,9 @@
     <h1>Planos con QCAD</h1>
     <h2>Planos de una silla</h2>
     <div class="plano-silla-alzado-y-perfil">
+     <img src="img_plano_silla_alzado.png" alt="Alzado del plano de la silla">
+     <img src="img_plano_silla_planta.png" alt="Planta del plano de la silla">
+     <img src="img_plano_silla_perfil.png" alt="Perfil del plano de la silla">
     </div>
   </section>
   <section class="sub" id="SketchUp"><p>Aún por definir (Fila 2, Columna 2)</p></section>
