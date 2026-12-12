@@ -36,6 +36,7 @@
   /* Subpáginas: ocultas salvo la que coincide con la dirección (#...) */
   .sub { display: none; text-align: left; }
   .sub:target { display: block; }
+  body.sub-visible #inicio { display: none; }
   body:has(.sub:target) #inicio { display: none; }
 </style>
 </head>
@@ -72,7 +73,7 @@
       </figure>
     </div>
     <h2>Mostrar la temperatura y la humedad del ambiente en una pantalla LCD 1602A</h2>
-    <video width="640" height="360" controls poster="portada_vid_1.jpg">
+    <video width="640" height="360" controls poster="portada_vid_1.png">
        <source src="vid1.mp4" type="video/mp4">
     </video>
     <div class="materiales-sensor-de-temperatura">
@@ -130,11 +131,22 @@
     return false; // bloquea el acceso
   }
 
-  // Si alguien escribe directamente #sobre-mi en la dirección sin la contraseña, lo devuelve al inicio
+  // Si alguien escribe directamente una sección protegida sin la contraseña, lo devuelve al inicio
   function vigilarAcceso() {
-    if (location.hash === "#sobre-mi" && !accesoConcedido) {
+    var hashProtegido = location.hash === "#sobre-la-pagina" || location.hash === "#arduino";
+    var accesoBloqueado = hashProtegido && !accesoConcedido;
+    if (accesoBloqueado) {
       history.replaceState(null, "", location.pathname + location.search);
       aviso.style.display = "block";
+    }
+    var id = location.hash.slice(1);
+    var seccionActiva = id ? document.getElementById(id) : null;
+    document.body.classList.toggle("sub-visible",
+      !!(seccionActiva && seccionActiva.classList.contains("sub")) && !accesoBloqueado);
+    var subpaginas = document.querySelectorAll(".sub");
+    for (var i = 0; i < subpaginas.length; i++) {
+      subpaginas[i].style.display =
+        subpaginas[i] === seccionActiva && !accesoBloqueado ? "block" : "none";
     }
   }
   window.addEventListener("hashchange", vigilarAcceso);
