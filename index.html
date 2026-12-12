@@ -23,17 +23,12 @@
   .arduino-imagenes img { display: block; width: 100%; height: auto; }
   .arduino-imagenes figcaption { margin-top: 8px; font-weight: bold; }
   .plano-silla-alzado-y-perfil {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  align-items: start;
-}
+  .plano-silla-alzado-y-perfil { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; }
+  .plano-silla-alzado-y-perfil figure { flex: 1 1 300px; max-width: 500px; margin: 0; text-align: center; }
+  .plano-silla-alzado-y-perfil img { display: block; width: 100%; height: auto; }
+  .plano-silla-alzado-y-perfil figcaption { margin-top: 8px; font-weight: bold; }
 
-.plano-silla-alzado-y-perfil img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+
 
   /* Mensaje de contraseña incorrecta */
   #error-clave { display: none; margin: 20px auto 0; padding: 12px 20px; max-width: 500px; background: #ffe5e5; color: #b00020; border: 2px solid #b00020; font-weight: bold; }
@@ -51,7 +46,7 @@
     <h1>Bienvenido a mi página web</h1>
     <h2>Ver en esta página:</h2>
     <nav class="menu">
-      <a href="#sobre-mi" onclick="return pedirClave(event)">Sobre mí</a>
+      <a href="#sobre-la-pagina" onclick="return pedirClave(event)">Sobre la página</a>
       <a href="#arduino" onclick="return pedirClave(event)">Arduino</a>
       <a href="#recomendaciones-programacion">Recomendaciones en programación</a>
       <a href="#QCAD">QCAD</a>
@@ -62,7 +57,7 @@
   </main>
 
   <!-- SUBPÁGINAS -->
-  <section class="sub" id="sobre-mi"><p>Aún por definir (Fila 1, Columna 1)</p></section>
+  <section class="sub" id="sobre-la-pagina"><p>Aún por definir (Fila 1, Columna 1)</p></section>
   <section class="sub" id="arduino">
     <h1>Proyectos de arduino</h1>
     <h2>Coche fantástico</h2>
@@ -99,9 +94,18 @@
     <h1>Planos con QCAD</h1>
     <h2>Planos de una silla</h2>
     <div class="plano-silla-alzado-y-perfil">
-     <img src="img_plano_silla_alzado.png" alt="Alzado del plano de la silla">
-     <img src="img_plano_silla_planta.png" alt="Planta del plano de la silla">
-     <img src="img_plano_silla_perfil.png" alt="Perfil del plano de la silla">
+       <figure>
+        <img src="img_plano_silla_alzado.png" alt="Alzado del plano de la silla">
+        <figcaption>Alzado</figcaption>
+      </figure>
+      <figure>
+        <img src="img_plano_silla_planta.png" alt="Planta del plano de la silla">
+        <figcaption>Planta</figcaption>
+      </figure>
+      <figure>
+        <img src="img_plano_silla_perfil.png" alt="Perfil del plano de la silla">
+        <figcaption>Perfil</figcaption>
+      </figure>
     </div>
   </section>
   <section class="sub" id="SketchUp"><p>Aún por definir (Fila 2, Columna 2)</p></section>
