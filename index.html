@@ -99,30 +99,36 @@
        <p> -Cables</p>
      </figure>
     </div>
+    <h3>Este es el código empleado:</h3>
     <div class="sensor-temperatura-imagenes">
       <figure>
         <img src="img_cod_sensor_temperatura_1.png" alt="Código del sensor de temperatura, imagen 1">
-        <p>Imagen 1</p>
+        <p>Incluye los módulos con las funciones necesarias para emplear el sensor y la pantalla</p>
       </figure>
       <figure>
         <img src="img_cod_sensor_temperatura_2.png" alt="Código del sensor de temperatura, imagen 2">
-        <p>Imagen 2</p>
+        <p>Define el tipo de sensor que utilizamos y el pin de la placa Arduino al que los connectamos</p>
       </figure>
       <figure>
         <img src="img_cod_sensor_temperatura_3.png" alt="Código del sensor de temperatura, imagen 3">
-        <p>Imagen 3</p>
+        <p>Define los pines de la placa arduino que serán conectados a los pines de la pantalla en el siguiente orden:</p>
+        <p>(RS, E, D4, D5, D6, D7)</p>
       </figure>
       <figure>
         <img src="img_cod_sensor_temperatura_4.png" alt="Código del sensor de temperatura, imagen 4">
-        <p>Imagen 4</p>
+        <p>Se inicia la comunicación serie de Arduino a 9600 baudios (aproximadamente 9600 bits por segundo).</p>
+        <p>Se inicializa el sensor y la pantalla (que tendrá 16 columnas y 2 filas).</p>
+        <p>Se escribe en la pantalla "Iniciando..."</p>
       </figure>
       <figure>
         <img src="img_cod_sensor_temperatura_5.png" alt="Código del sensor de temperatura, imagen 5">
-        <p>Imagen 5</p>
+        <p>Se pausa el programa por 2 segundos al iniciar el void loop</p>
+        <p>Se definen las variables de números decimales "temperatura" (la lectura del sensor de la temperatura del ambiente) y humedad (la lectura del sensor de la humedad)</p>
+        <p>Elimina el texto que haya en la pantalla. En el caso de que el sensor no pueda detectar bien la temperatura o la humedad, escribirá en el monitor y en la pantalla "Error al leer el DHT22"</p>
       </figure>
       <figure>
         <img src="img_cod_sensor_temperatura_6.png" alt="Código del sensor de temperatura, imagen 6">
-        <p>Imagen 6</p>
+        <p>Dentro también del void loop, se escribirá en la pantalla y en el monitor la lectura del sensor de de la humedad y de la temperatura</p>
       </figure>
     </div>
   </section>
